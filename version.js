@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const VERSION = '0.18.1';
+  const VERSION = '0.18.2';
   const DISPLAY_VERSION = `v${VERSION}`;
   const scriptUrl = new URL(
     document.currentScript?.src || window.location.href,
@@ -118,7 +118,7 @@
   };
 
   const checkForNewVersion = () => {
-    if (versionCheckInFlight || detectedVersion) return;
+    if (document.visibilityState !== 'visible' || versionCheckInFlight || detectedVersion) return;
     versionCheckInFlight = true;
 
     const probe = document.createElement('script');
@@ -155,5 +155,6 @@
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') checkForNewVersion();
   });
-  window.setInterval(checkForNewVersion, 5 * 60 * 1000);
+  window.setInterval(checkForNewVersion, 15_000);
+  checkForNewVersion();
 })();
